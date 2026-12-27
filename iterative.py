@@ -62,7 +62,7 @@ WRITER_PROMPT=(
     "engagement. Do not use hashtags."
 )
 
-def create_draft(state:State)->str:
+def writer_node(state:State)->str:
       """Writes (or rewrites) the LinkedIn post. Can call Tavily to search first."""
       attempt=state.get("ettempt",0)+1
       topic=state=["topic"]
@@ -163,7 +163,16 @@ def should_stop_looping(state:State):
     return "writer"
 
 
+#building_graph
 
+graph = StateGraph(State)
+
+graph.add_node("writer",writer_node)
+graph.add_node("tools",tool_node)
+graph.add_node("extract_draft",extract_draft_node)
+graph.add_node("reviewer",reviewer_node)
+
+graph.add_edge(START,"writer")
 
 
 
